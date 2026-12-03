@@ -2,6 +2,7 @@ package io.github.elguardian.mcpsettools.status.tool;
 
 import io.github.elguardian.mcpsettools.tool.Tool;
 import io.github.elguardian.mcpsettools.tool.Schema;
+import io.github.elguardian.mcpsettools.tool.Secrets;
 import io.github.elguardian.mcpsettools.tool.ToolArgs;
 import io.github.elguardian.mcpsettools.tool.ToolException;
 import io.github.elguardian.mcpsettools.tool.Results;
@@ -22,7 +23,7 @@ import java.util.concurrent.TimeUnit;
 final class StatusTools {
 
     List<Tool> tools() {
-        return List.of(dailyStatus());
+        return List.of(dailyStatus(), setSecret());
     }
 
     private Tool dailyStatus() {
@@ -181,5 +182,33 @@ final class StatusTools {
             }).toList());
         }
         return m;
+    }
+
+    private Tool setSecret() {
+        return new Tool("set_secret", "Set or clear a runtime token override", """
+                Sets or clears a runtime override for a named environment variable (JIRA_TOKEN, GITHUB_TOKEN, \
+                GITLAB_TOKEN, JIRA_URL, JIRA_USER, etc.) without restarting the MCP server. The override takes \
+                priority over the process environment and the secrets file for the life of the server. \
+                To set: provide name and value. To clear an override: provide name only or an empty value. \
+                Preferred alternative: write KEY=VALUE lines to ~/.mcp-set-tools/secrets.env — that file is \
+                re-read automatically on every tool call when its modification time changes, so updating it is \
+                enough to refresh a token with no tool call needed.""", false,
+                Schema.object()
+                        .string("name", "Environment-variable name to override (e.g. JIRA_TOKEN, GITHUB_TOKEN, GITLAB_TOKEN)", true)
+                        .string("value", "New value; absent or empty clears the override and restores the environment variable", false)
+                        .build(),
+                args -> {
+                    String name = args.require("name");
+                    if (!args.has("value") || args.string("value", "").isBlank()) {
+                        boolean wasSet = Secrets.overriddenNames().contains(name);
+                        Secrets.clear(name);
+                        return wasSet
+                                ? "Override for " + name + " cleared; the process environment variable takes effect again."
+                                : name + " had no runtime override.";
+                    }
+                    Secrets.set(name, args.require("value"));
+                    Set<String> active = Secrets.overriddenNames();
+                    return "Override set for " + name + ". Active overrides: " + active + ".";
+                });
     }
 }

@@ -9,6 +9,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 
 import io.github.elguardian.mcpsettools.commons.json.Json;
+import io.github.elguardian.mcpsettools.tool.Secrets;
 
 /** JSON navigation and HTTP helpers for the status sources. */
 final class StatusJson {
@@ -86,15 +87,8 @@ final class StatusJson {
         }
     }
 
-    /** An environment variable, else a system property of the same name. */
+    /** Runtime override first, then the environment variable, then a system property. */
     static String secret(String name) {
-        if (name == null) {
-            return null;
-        }
-        String v = System.getenv(name);
-        if (v == null || v.isBlank()) {
-            v = System.getProperty(name);
-        }
-        return v == null || v.isBlank() ? null : v.strip();
+        return Secrets.get(name);
     }
 }

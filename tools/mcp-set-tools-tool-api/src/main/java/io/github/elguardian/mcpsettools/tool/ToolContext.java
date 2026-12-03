@@ -44,14 +44,7 @@ public interface ToolContext {
 
             @Override
             public String secret(String name) {
-                if (name == null) {
-                    return null;
-                }
-                String v = System.getenv(name);
-                if (v == null || v.isBlank()) {
-                    v = System.getProperty(name);
-                }
-                return v == null || v.isBlank() ? null : v.strip();
+                return Secrets.get(name);
             }
 
             @Override

@@ -9,6 +9,7 @@ import java.util.Optional;
 import io.github.elguardian.mcpsettools.commons.http.HttpJson;
 import io.github.elguardian.mcpsettools.commons.json.Json;
 import io.github.elguardian.mcpsettools.connectors.JiraApi;
+import io.github.elguardian.mcpsettools.tool.Secrets;
 
 /**
  * Searches Jira through its REST API: Jira Data Center/Server ({@code /rest/api/2/search}, a
@@ -30,10 +31,11 @@ final class JiraClient {
         }
 
         private static String value(String property, String env) {
-            String v = System.getProperty(property);
-            if (v == null || v.isBlank()) {
-                v = System.getenv(env);
+            String v = Secrets.get(env);
+            if (v != null) {
+                return v;
             }
+            v = System.getProperty(property);
             return v == null || v.isBlank() ? null : v.strip();
         }
     }
