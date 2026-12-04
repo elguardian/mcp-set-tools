@@ -15,14 +15,12 @@
   <description>The tool SPI and the tool modules offered to hosts</description>
 
   <modules>
-    <module>mcp-set-tools-tool-api</module>
     <module>mcp-set-tools-tool-format</module>
     <module>mcp-set-tools-tool-timeline</module>
     <module>mcp-set-tools-tool-logs</module>
     <module>mcp-set-tools-tool-build</module>
     <module>mcp-set-tools-tool-git</module>
     <module>mcp-set-tools-tool-issues</module>
-    <module>mcp-set-tools-tool-status</module>
     <module>mcp-set-tools-tool-jvm</module>
     <module>mcp-set-tools-tool-callgraph</module>
   </modules>

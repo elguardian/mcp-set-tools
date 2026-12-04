@@ -19,5 +19,7 @@
     <module>mcp-set-tools-timeline</module>
     <module>mcp-set-tools-connectors</module>
     <module>mcp-set-tools-testkit</module>
+    <module>mcp-set-tools-tool-api</module>
+    <module>mcp-set-tools-markdown</module>
   </modules>
 </project>
