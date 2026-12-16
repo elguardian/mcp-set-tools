@@ -28,10 +28,6 @@
     </dependency>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>mcp-set-tools-tool-status</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>${project.groupId}</groupId>
       <artifactId>mcp-set-tools-tool-issues</artifactId>
     </dependency>
     <dependency>

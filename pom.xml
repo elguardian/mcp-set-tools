@@ -22,7 +22,6 @@
     <module>libs</module>
     <module>engine</module>
     <module>tools</module>
-    <module>status</module>
     <module>apps</module>
   </modules>
 
@@ -118,11 +117,6 @@
       <dependency>
         <groupId>${project.groupId}</groupId>
         <artifactId>mcp-set-tools-tool-issues</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>${project.groupId}</groupId>
-        <artifactId>mcp-set-tools-tool-status</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
